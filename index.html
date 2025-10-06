@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE OCT SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU_KfFB5YGKyDJpEY3uiaXwFKJJVH45NSC6g&s');
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: #2c2c2c;
+      transition: transform 0.3s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #f6a5c0;
+      object-fit: cover;
+    }
+
+    header h1 {
+      font-size: 50px;
+      font-weight: bold;
+      margin: 10px 0 0 0;
+    }
+
+    .top-button {
+      position: fixed;
+      top: 20px;
+      z-index: 999;
+    }
+
+    .top-left-button {
+      left: 20px;
+    }
+
+    .top-right-button {
+      right: 20px;
+    }
+
+    .top-button a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #f8d7dd;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      text-decoration: none;
+      color: rgb(8, 8, 8);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background-color 0.3s, transform 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .top-button a:hover {
+      background-color: #ed88a9;
+    }
+
+    .top-button img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-form {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .search-form input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .search-form input[type="submit"] {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background-color: #f48fb1;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .search-form input[type="submit"]:hover {
+      background-color: #ec7ba4;
+      transform: scale(1.05);
+    }
+
+    #searchResults {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    nav {
+      margin: 20px auto;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    nav table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 98%;
+      min-width: 800px;
+    }
+
+    nav th {
+      padding: 12px 16px;
+      background-color: #f8d7dd;
+      border-right: 2px solid #f6a5c0;
+      transition: background-color 0.3s ease, transform 0.2s;
+    }
+
+    nav th:last-child {
+      border-right: none;
+    }
+
+    nav th:hover {
+      background-color: #f2a7bd;
+      transform: scale(1.05);
+    }
+
+    nav th a {
+      text-decoration: none;
+      color: #3a3a3a;
+      font-weight: 600;
+      font-size: 14px;
+      display: block;
+    }
+
+    .main-banner {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.7);
+      margin-top: 40px;
+    }
+
+    section {
+      text-align: center;
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 228, 237, 0.8);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    section h2 {
+      font-size: 32px;
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      font-size: 18px;
+    }
+
+    section button {
+      background-color: #f48fb1;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-family: 'Poppins';
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    section button:hover {
+      background-color: #ec7ba4;
+    }
+
+    
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(248, 215, 221, 0.9);
+      border: none;
+      font-size: 32px;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background-color 0.3s;
+    }
+
+    .arrow:hover {
+      background-color: #f48fb1;
+      color: white;
+    }
+
+    .arrow.left {
+      left: 10px;
+    }
+
+    .arrow.right {
+      right: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .top-button a {
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+
+      header h1 {
+        font-size: 32px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      .search-form input[type="text"] {
+        width: 80%;
+      }
+
+      nav table {
+        width: 100%;
+        min-width: unset;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      nav th a {
+        font-size: 12px;
+      }
+    }
+
+   
+.mini-slider-wrapper {
+  position: relative;
+  max-width: 600px;
+  height: 250px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.mini-slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.mini-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mini-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(248, 215, 221, 0.9);
+  border: none;
+  font-size: 24px;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s;
+}
+
+.mini-arrow:hover {
+  background-color: #f48fb1;
+  color: white;
+}
+
+.mini-arrow.left {
+  left: 10px;
+}
+
+.mini-arrow.right {
+  right: 10px;
+}
+
+  .search-box {
+  margin-top: 10px;
+  padding: 12px 16px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  font-weight: bold;
+  color: black;
+  font-size: 16px;
+  max-width: 300px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+  <div class="top-button top-left-button">
+    <a href="cart.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/shopping-cart.png" alt="Cart Icon">
+      Cart
+    </a>
+  </div>
+
+  <div class="top-button top-right-button">
+    <a href="account.php">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/user.png" alt="User Icon">
+      Account
+    </a>
+  </div>
+
+  <header>
+    <img class="logo" src="https://dynamic.design.com/preview/logodraft/402cd17d-f562-4d09-b0f1-33cf52cc7335/image/large.png" alt="Logo">
+    <h1>THE OCT SHOP</h1>
+  </header>
+
+  <div class="search-form">
+    <form onsubmit="performSearch(); return false;">
+      <input type="text" id="searchInput" placeholder="Search...">
+      <input type="submit" value="Search">
+    </form>
+    <div id="searchResults"></div>
+  </div>
+
+  <p align="center"><font size="5"><b><i>Explore our beautiful collection of gift and other articles below</i></b></font></p>
+
+  <nav>
+    <table>
+      <tr>
+        <th><a href="index.html">HOME</a></th>
+        <th><a href="bestsellers.html">BESTSELLER</a></th>
+        <th><a href="newarrivals.html">NEW ARRIVALS</a></th>
+        <th><a href="decorpieces.html">DECOR PIECES</a></th>
+        <th><a href="homehacks.html">HOME HACKS</a></th>
+        <th><a href="sippers&bottles.html">BOTTLES & SIPPERS</a></th>
+        <th><a href="pendants.html">PENDANTS</a></th>
+        <th><a href="faqs.html">FAQS</a></th>
+        <th><a href="aboutus.html">ABOUT US</a></th>
+        <th><a href="contactus.html">CONTACT US</a></th>
+      </tr>
+    </table>
+  </nav>
+
+  <div class="mini-slider-wrapper">
+  <div class="mini-slider" id="miniSlider">
+    <img src="https://i.pinimg.com/736x/20/04/6e/20046e490ec292a40886617dd2d826d2.jpg" alt="Product 1">
+    <img src="https://m.media-amazon.com/images/I/61E21dR7g1L._UY1100_.jpg" alt="Product 2">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS8RZkxkRJGC6iHWHkikQp6MzvHiPqQa99HA&s" alt="Product 3">
+  </div>
+  <button class="mini-arrow left" onclick="moveMiniSlide(-1)">❮</button>
+  <button class="mini-arrow right" onclick="moveMiniSlide(1)">❯</button>
+</div>
+
+  
+
+  
+<script>
+  let miniIndex = 0;
+  const miniSlider = document.getElementById('miniSlider');
+  const miniSlides = miniSlider.querySelectorAll('img');
+  const miniTotal = miniSlides.length;
+
+  function moveMiniSlide(step) {
+    miniIndex = (miniIndex + step + miniTotal) % miniTotal;
+    miniSlider.style.transform = `translateX(-${miniIndex * 100}%)`;
+  }
+
+  
+</script>
+
+<footer>
+  &copy; 2025 THE OCT SHOP. All rights reserved.
+</footer>
+
+<script>
+  function performSearch() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const resultsBox = document.getElementById('searchResults');
+
+    const validKeywords = [
+      "home", "bestseller", "new arrivals", "decor", "home hacks",
+      "sippers", "bottles", "pendants", "faq", "about", "contact"
+    ];
+
+    const found = validKeywords.some(keyword => keyword.includes(query));
+
+    if (found && query !== "") {
+      resultsBox.textContent = `Result found for "${query}"`;
+    } else {
+      resultsBox.textContent = `No results found for "${query}"`;
+    }
+
+    setTimeout(() => {
+      resultsBox.textContent = "";
+    }, 3000);
+  }
+</script>
+</body>
+</html>

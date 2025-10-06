@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Cart - THE OCT SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff0f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background-color: #f8d7dd;
+    }
+
+    header h1 {
+      font-size: 36px;
+      color: #d63384;
+      margin: 0;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #f3c3d1;
+      padding-bottom: 15px;
+    }
+
+    .cart-item h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #d63384;
+    }
+
+    .cart-item .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item input[type="number"] {
+      width: 50px;
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    .remove-btn {
+      background-color: #f8d7dd;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background-color: #f2a7bd;
+    }
+
+    .total-section {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ec7ba4;
+    }
+
+    .empty {
+      text-align: center;
+      color: #999;
+      padding: 50px 20px;
+    }
+
+    .back-link {
+      text-align: center;
+      display: block;
+      margin-top: 20px;
+      color: #d63384;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      color: #a91c5b;
+    }
+
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .total-section {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Cart</h1>
+  </header>
+
+  <div class="cart-container" id="cartContainer">
+    <div class="empty">Loading cart...</div>
+  </div>
+
+  <a class="back-link" href="index.html">← Continue Shopping</a>
+
+  <script>
+    function renderCart() {
+      const cartContainer = document.getElementById("cartContainer");
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<div class="empty">Your cart is empty.</div>';
+        return;
+      }
+
+      let total = 0;
+      let html = "";
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        html += `
+          <div class="cart-item">
+            <h3>${item.name}</h3>
+            <div class="controls">
+              ₹${item.price} x 
+              <input type="number" min="1" value="${item.quantity}" onchange="updateQuantity(${index}, this.value)">
+              = ₹${itemTotal.toFixed(2)}
+              <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `<div class="total-section">Total: ₹${total.toFixed(2)}</div>`;
+      cartContainer.innerHTML = html;
+    }
+
+    function updateQuantity(index, value) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart[index].quantity = parseInt(value);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

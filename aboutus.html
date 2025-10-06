@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | THE OCT SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #2c2c2c;
+    }
+
+    body {
+      background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU_KfFB5YGKyDJpEY3uiaXwFKJJVH45NSC6g&s');
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: transform 0.3s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #f6a5c0;
+      object-fit: cover;
+    }
+
+    header h1 {
+      font-size: 50px;
+      font-weight: bold;
+      margin: 10px 0 0 0;
+    }
+
+    .top-button {
+      position: fixed;
+      top: 20px;
+      z-index: 999;
+    }
+
+    .top-left-button {
+      left: 20px;
+    }
+
+    .top-right-button {
+      right: 20px;
+    }
+
+    .top-button a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #f8d7dd;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      text-decoration: none;
+      color: rgb(8, 8, 8);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background-color 0.3s, transform 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .top-button a:hover {
+      background-color: #ed88a9;
+    }
+
+    .top-button img {
+      width: 18px;
+      height: 18px;
+    }
+
+    nav {
+      margin: 20px auto;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    nav table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 98%;
+      min-width: 800px;
+    }
+
+    nav th {
+      padding: 12px 16px;
+      background-color: #f8d7dd;
+      border-right: 2px solid #f6a5c0;
+      transition: background-color 0.3s ease, transform 0.2s;
+    }
+
+    nav th:last-child {
+      border-right: none;
+    }
+
+    nav th:hover {
+      background-color: #f2a7bd;
+      transform: scale(1.05);
+    }
+
+    nav th a {
+      text-decoration: none;
+      color: #3a3a3a;
+      font-weight: 600;
+      font-size: 14px;
+      display: block;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.85);
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 1000px;
+      border-radius: 12px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background-color: #fff0f5;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin: 10px 0 5px;
+      color: #d63384;
+    }
+
+    .product-card p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    footer {
+      background-color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      padding: 14px;
+      font-weight: bold;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .top-button a {
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+
+      header h1 {
+        font-size: 32px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      nav table {
+        width: 100%;
+        min-width: unset;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      nav th a {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-button top-left-button">
+    <a href="cart.html">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/shopping-cart.png" alt="Cart Icon">
+      Cart
+    </a>
+  </div>
+
+  <div class="top-button top-right-button">
+    <a href="account.php">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/user.png" alt="User Icon">
+      Account
+    </a>
+  </div>
+
+  <header>
+    <img class="logo" src="https://dynamic.design.com/preview/logodraft/402cd17d-f562-4d09-b0f1-33cf52cc7335/image/large.png" alt="Logo">
+    <h1>THE OCT SHOP</h1>
+  </header>
+
+  <p align="center"><font size="5"><b><i>Know more About us</i></b></font></p>
+
+  <nav>
+    <table>
+      <tr>
+        <th><a href="index.html">HOME</a></th>
+        <th><a href="bestsellers.html">BESTSELLER</a></th>
+        <th><a href="newarrivals.html">NEW ARRIVALS</a></th>
+        <th><a href="decorpieces.html">DECOR PIECES</a></th>
+        <th><a href="homehacks.html">HOME HACKS</a></th>
+        <th><a href="sippers&bottles.html">BOTTLES & SIPPERS</a></th>
+        <th><a href="pendants.html">PENDANTS</a></th>
+        <th><a href="faqs.html">FAQS</a></th>
+        <th><a href="aboutus.html">ABOUT US</a></th>
+        <th><a href="contactus.html">CONTACT US</a></th>
+      </tr>
+    </table>
+  </nav>
+
+  <header id="about">
+    <h1>About Us</h1>
+    
+  </header>
+
+  <div class="container">
+    <h2>Our Story</h2>
+    <p>
+      Founded in 2025, our team came together with one goal — to sell all the aesthetic, essential gift sort of things all at once.
+    </p>
+
+    <h2>What We Do</h2>
+    <p>
+      We sell all types of gifts and multipurpose household items, storage and organizers.
+    </p>
+
+    <h2>Why Choose Us?</h2>
+    <p>
+      - Personalized approach to every client<br>
+      - Focus on quality<br>
+      - Minimal user complaints<br>
+      - Satisfied customers
+    </p>
+
+    <h2>Meet Our Team</h2>
+    <p>
+      We’re a small but mighty team who believe in collaboration, positivity, and excellence. Every member plays a key role in making our vision a reality.
+    </p>
+  </div>
+
+  <footer>
+    &copy; THE OCT SHOP. All rights reserved
+  </footer>
+
+</body>
+</html>
